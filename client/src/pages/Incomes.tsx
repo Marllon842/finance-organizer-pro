@@ -26,8 +26,8 @@ import { useIncomes, useCreateIncome, useUpdateIncome, useDeleteIncome, formatCu
 
 // Form schema expects dollars, converts on submit
 const formSchema = z.object({
-  description: z.string().min(2, "Description is required"),
-  amount: z.coerce.number().min(0.01, "Amount must be greater than zero"),
+  description: z.string().min(2, "A descrição é obrigatória"),
+  amount: z.coerce.number().min(0.01, "O valor deve ser maior que zero"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -84,20 +84,20 @@ export default function Incomes() {
     <div className="p-6 md:p-8 max-w-5xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-primary">Incomes</h1>
-          <p className="text-muted-foreground mt-1">Track all your revenue streams.</p>
+          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-primary">Rendas</h1>
+          <p className="text-muted-foreground mt-1">Acompanhe todas as suas fontes de receita.</p>
         </div>
 
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button className="rounded-xl bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 hover-elevate active-elevate-2 h-11 px-6">
               <Plus className="h-5 w-5 mr-2" />
-              Add Income
+              Adicionar Renda
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="font-display text-2xl">Record New Income</DialogTitle>
+              <DialogTitle className="font-display text-2xl">Registrar Nova Renda</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
@@ -106,9 +106,9 @@ export default function Incomes() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Source / Description</FormLabel>
+                      <FormLabel>Fonte / Descrição</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Salary, Freelance" className="h-12 rounded-xl" {...field} />
+                        <Input placeholder="ex: Salário, Freelance" className="h-12 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -119,7 +119,7 @@ export default function Incomes() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Amount ($)</FormLabel>
+                      <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" placeholder="0.00" className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -128,7 +128,7 @@ export default function Incomes() {
                   )}
                 />
                 <Button type="submit" className="w-full h-12 rounded-xl text-md font-medium" disabled={createIncome.isPending}>
-                  {createIncome.isPending ? "Saving..." : "Save Income"}
+                  {createIncome.isPending ? "Salvando..." : "Salvar Renda"}
                 </Button>
               </form>
             </Form>
@@ -139,7 +139,7 @@ export default function Incomes() {
         <Dialog open={!!editingIncome} onOpenChange={(open) => !open && setEditingIncome(null)}>
           <DialogContent className="sm:max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="font-display text-2xl">Edit Income</DialogTitle>
+              <DialogTitle className="font-display text-2xl">Editar Renda</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
@@ -148,9 +148,9 @@ export default function Incomes() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Source / Description</FormLabel>
+                      <FormLabel>Fonte / Descrição</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Salary" className="h-12 rounded-xl" {...field} />
+                        <Input placeholder="ex: Salário" className="h-12 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -161,7 +161,7 @@ export default function Incomes() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Amount ($)</FormLabel>
+                      <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -170,7 +170,7 @@ export default function Incomes() {
                   )}
                 />
                 <Button type="submit" className="w-full h-12 rounded-xl text-md font-medium" disabled={updateIncome.isPending}>
-                  {updateIncome.isPending ? "Updating..." : "Update Income"}
+                  {updateIncome.isPending ? "Atualizando..." : "Atualizar Renda"}
                 </Button>
               </form>
             </Form>
@@ -188,8 +188,8 @@ export default function Incomes() {
         ) : incomes.length === 0 ? (
           <div className="text-center py-20 border-2 border-dashed border-border/50 rounded-3xl bg-secondary/20">
             <Wallet className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-            <h3 className="text-lg font-medium text-foreground">No income recorded yet</h3>
-            <p className="text-muted-foreground mt-1">Start tracking your wealth today.</p>
+            <h3 className="text-lg font-medium text-foreground">Nenhuma renda registrada ainda</h3>
+            <p className="text-muted-foreground mt-1">Comece a acompanhar sua riqueza hoje mesmo.</p>
           </div>
         ) : (
           incomes.map((income) => (
@@ -215,7 +215,7 @@ export default function Incomes() {
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => {
-                      if(confirm("Delete this income record?")) deleteIncome.mutate(income.id);
+                      if(confirm("Excluir este registro de renda?")) deleteIncome.mutate(income.id);
                     }}>
                       <Trash2 className="h-4 w-4" />
                     </Button>

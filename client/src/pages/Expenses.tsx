@@ -24,11 +24,12 @@ import {
 } from "@/components/ui/form";
 import { useExpenses, useCreateExpense, useUpdateExpense, useDeleteExpense, formatCurrency, toCents, toDollars, Expense } from "@/hooks/use-finance";
 import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 
 const formSchema = z.object({
-  description: z.string().min(2, "Description is required"),
-  amount: z.coerce.number().min(0.01, "Amount must be greater than zero"),
-  date: z.string().min(1, "Date is required"),
+  description: z.string().min(2, "A descrição é obrigatória"),
+  amount: z.coerce.number().min(0.01, "O valor deve ser maior que zero"),
+  date: z.string().min(1, "A data é obrigatória"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -87,20 +88,20 @@ export default function Expenses() {
     <div className="p-6 md:p-8 max-w-5xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-destructive">Expenses</h1>
-          <p className="text-muted-foreground mt-1">Monitor and control your daily spending.</p>
+          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-destructive">Despesas</h1>
+          <p className="text-muted-foreground mt-1">Monitore e controle seus gastos diários.</p>
         </div>
 
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button className="rounded-xl bg-destructive hover:bg-destructive/90 text-destructive-foreground shadow-lg shadow-destructive/20 hover-elevate active-elevate-2 h-11 px-6">
               <Plus className="h-5 w-5 mr-2" />
-              Add Expense
+              Adicionar Despesa
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="font-display text-2xl">Record New Expense</DialogTitle>
+              <DialogTitle className="font-display text-2xl">Registrar Nova Despesa</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
@@ -109,9 +110,9 @@ export default function Expenses() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Description</FormLabel>
+                      <FormLabel>Descrição</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g. Groceries, Rent" className="h-12 rounded-xl" {...field} />
+                        <Input placeholder="ex: Supermercado, Aluguel" className="h-12 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -122,7 +123,7 @@ export default function Expenses() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Amount ($)</FormLabel>
+                      <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" placeholder="0.00" className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -135,7 +136,7 @@ export default function Expenses() {
                   name="date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Date</FormLabel>
+                      <FormLabel>Data</FormLabel>
                       <FormControl>
                         <Input type="date" className="h-12 rounded-xl block" {...field} />
                       </FormControl>
@@ -144,7 +145,7 @@ export default function Expenses() {
                   )}
                 />
                 <Button type="submit" className="w-full h-12 rounded-xl bg-destructive hover:bg-destructive/90 text-destructive-foreground text-md font-medium" disabled={createExpense.isPending}>
-                  {createExpense.isPending ? "Saving..." : "Save Expense"}
+                  {createExpense.isPending ? "Salvando..." : "Salvar Despesa"}
                 </Button>
               </form>
             </Form>
@@ -155,7 +156,7 @@ export default function Expenses() {
         <Dialog open={!!editingExpense} onOpenChange={(open) => !open && setEditingExpense(null)}>
           <DialogContent className="sm:max-w-md rounded-2xl">
             <DialogHeader>
-              <DialogTitle className="font-display text-2xl">Edit Expense</DialogTitle>
+              <DialogTitle className="font-display text-2xl">Editar Despesa</DialogTitle>
             </DialogHeader>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-4">
@@ -164,7 +165,7 @@ export default function Expenses() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Description</FormLabel>
+                      <FormLabel>Descrição</FormLabel>
                       <FormControl>
                         <Input className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -177,7 +178,7 @@ export default function Expenses() {
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Amount ($)</FormLabel>
+                      <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -190,7 +191,7 @@ export default function Expenses() {
                   name="date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Date</FormLabel>
+                      <FormLabel>Data</FormLabel>
                       <FormControl>
                         <Input type="date" className="h-12 rounded-xl block" {...field} />
                       </FormControl>
@@ -199,7 +200,7 @@ export default function Expenses() {
                   )}
                 />
                 <Button type="submit" className="w-full h-12 rounded-xl bg-destructive hover:bg-destructive/90 text-destructive-foreground text-md font-medium" disabled={updateExpense.isPending}>
-                  {updateExpense.isPending ? "Updating..." : "Update Expense"}
+                  {updateExpense.isPending ? "Atualizando..." : "Atualizar Despesa"}
                 </Button>
               </form>
             </Form>
@@ -217,8 +218,8 @@ export default function Expenses() {
         ) : expenses.length === 0 ? (
           <div className="text-center py-20 border-2 border-dashed border-border/50 rounded-3xl bg-secondary/20">
             <ReceiptText className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-            <h3 className="text-lg font-medium text-foreground">No expenses recorded</h3>
-            <p className="text-muted-foreground mt-1">Great job! Log expenses to track spending.</p>
+            <h3 className="text-lg font-medium text-foreground">Nenhuma despesa registrada</h3>
+            <p className="text-muted-foreground mt-1">Bom trabalho! Registre despesas para acompanhar seus gastos.</p>
           </div>
         ) : (
           expenses.map((expense) => (
@@ -231,7 +232,7 @@ export default function Expenses() {
                   <div>
                     <h3 className="font-semibold text-lg">{expense.description}</h3>
                     <p className="text-xs text-muted-foreground">
-                      {format(new Date(expense.date), 'MMM d, yyyy')}
+                      {format(new Date(expense.date), "d 'de' MMMM, yyyy", { locale: ptBR })}
                     </p>
                   </div>
                 </div>
@@ -244,7 +245,7 @@ export default function Expenses() {
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" onClick={() => {
-                      if(confirm("Delete this expense?")) deleteExpense.mutate(expense.id);
+                      if(confirm("Excluir esta despesa?")) deleteExpense.mutate(expense.id);
                     }}>
                       <Trash2 className="h-4 w-4" />
                     </Button>

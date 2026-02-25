@@ -27,9 +27,9 @@ export function AppSidebar() {
 
   const mainItems = [
     { title: "Dashboard", url: "/", icon: LayoutDashboard },
-    { title: "Income", url: "/incomes", icon: Wallet },
-    { title: "Expenses", url: "/expenses", icon: ReceiptText },
-    { title: "Debts", url: "/debts", icon: CreditCard },
+    { title: "Rendas", url: "/incomes", icon: Wallet },
+    { title: "Despesas", url: "/expenses", icon: ReceiptText },
+    { title: "Dívidas", url: "/debts", icon: CreditCard },
   ];
 
   return (
@@ -40,7 +40,7 @@ export function AppSidebar() {
         </div>
         <div className="flex flex-col">
           <span className="font-display font-bold text-lg leading-tight tracking-tight">WealthSync</span>
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Finance Manager</span>
+          <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Gestor Financeiro</span>
         </div>
       </SidebarHeader>
 
@@ -86,7 +86,7 @@ export function AppSidebar() {
                 )}
               </div>
               <div className="flex flex-col overflow-hidden">
-                <span className="text-sm font-medium truncate">{user.firstName || 'User'}</span>
+                <span className="text-sm font-medium truncate">{user.firstName || 'Usuário'}</span>
                 <span className="text-xs text-muted-foreground truncate">{user.email}</span>
               </div>
             </div>
@@ -96,7 +96,7 @@ export function AppSidebar() {
             className="h-10 text-destructive hover:bg-destructive/10 hover:text-destructive rounded-xl hover-elevate active-elevate-2"
           >
             <LogOut className="h-4 w-4 mr-2" />
-            <span>Log out</span>
+            <span>Sair</span>
           </SidebarMenuButton>
         </div>
       </SidebarFooter>
