@@ -28,9 +28,8 @@ import { ptBR } from "date-fns/locale";
 
 // Form schema expects dollars, converts on submit
 const formSchema = z.object({
-  description: z.string().min(2, "A descrição é obrigatória"),
+  description: z.string().min(2, "O nome é obrigatório"),
   amount: z.coerce.number().min(0.01, "O valor deve ser maior que zero"),
-  date: z.string().min(1, "A data é obrigatória"),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -49,7 +48,6 @@ export default function Expenses() {
     defaultValues: { 
       description: "", 
       amount: 0, 
-      date: format(new Date(), 'yyyy-MM-dd') 
     },
   });
 
@@ -58,7 +56,6 @@ export default function Expenses() {
     const payload = {
       description: data.description,
       amount: toCents(data.amount),
-      date: new Date(data.date + 'T12:00:00Z').toISOString(),
     };
 
     if (editingExpense) {
@@ -78,7 +75,6 @@ export default function Expenses() {
           form.reset({ 
             description: "", 
             amount: 0, 
-            date: format(new Date(), 'yyyy-MM-dd') 
           });
         },
       });
@@ -89,7 +85,6 @@ export default function Expenses() {
     form.reset({
       description: expense.description,
       amount: toDollars(expense.amount),
-      date: format(new Date(expense.date), 'yyyy-MM-dd'),
     });
     setEditingExpense(expense);
   };
@@ -98,8 +93,8 @@ export default function Expenses() {
     <div className="p-6 md:p-8 max-w-5xl mx-auto w-full space-y-8 animate-in fade-in duration-500">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-destructive">Despesas</h1>
-          <p className="text-muted-foreground mt-1">Monitore e controle seus gastos diários.</p>
+          <h1 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-destructive">Despesas Mensais</h1>
+          <p className="text-muted-foreground mt-1">Gerencie seus custos recorrentes.</p>
         </div>
 
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -120,9 +115,9 @@ export default function Expenses() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Descrição</FormLabel>
+                      <FormLabel>Nome</FormLabel>
                       <FormControl>
-                        <Input placeholder="ex: Supermercado, Aluguel" className="h-12 rounded-xl" {...field} />
+                        <Input placeholder="ex: Aluguel, Internet" className="h-12 rounded-xl" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -136,19 +131,6 @@ export default function Expenses() {
                       <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" placeholder="0.00" className="h-12 rounded-xl" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="date"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Data</FormLabel>
-                      <FormControl>
-                        <Input type="date" className="h-12 rounded-xl block" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -175,7 +157,7 @@ export default function Expenses() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Descrição</FormLabel>
+                      <FormLabel>Nome</FormLabel>
                       <FormControl>
                         <Input className="h-12 rounded-xl" {...field} />
                       </FormControl>
@@ -191,19 +173,6 @@ export default function Expenses() {
                       <FormLabel>Valor (R$)</FormLabel>
                       <FormControl>
                         <Input type="number" step="0.01" className="h-12 rounded-xl" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="date"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Data</FormLabel>
-                      <FormControl>
-                        <Input type="date" className="h-12 rounded-xl block" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -229,7 +198,7 @@ export default function Expenses() {
           <div className="text-center py-20 border-2 border-dashed border-border/50 rounded-3xl bg-secondary/20">
             <ReceiptText className="h-12 w-12 text-muted-foreground mx-auto mb-4 opacity-50" />
             <h3 className="text-lg font-medium text-foreground">Nenhuma despesa registrada</h3>
-            <p className="text-muted-foreground mt-1">Bom trabalho! Registre despesas para acompanhar seus gastos.</p>
+            <p className="text-muted-foreground mt-1">Organize seus custos mensais aqui.</p>
           </div>
         ) : (
           expenses.map((expense) => (
@@ -241,9 +210,6 @@ export default function Expenses() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">{expense.description}</h3>
-                    <p className="text-xs text-muted-foreground">
-                      {format(new Date(expense.date), "d 'de' MMMM, yyyy", { locale: ptBR })}
-                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">

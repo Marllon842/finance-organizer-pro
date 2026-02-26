@@ -188,7 +188,7 @@ function Sidebar({
           data-slot="sidebar"
           data-mobile="true"
           className={cn(
-            "bg-black text-white w-[var(--sidebar-width)] p-0 [&>button]:hidden",
+            "bg-black !bg-opacity-100 text-white w-[var(--sidebar-width)] p-0 [&>button]:hidden",
             "md:bg-sidebar md:text-sidebar-foreground",
             className
           )}

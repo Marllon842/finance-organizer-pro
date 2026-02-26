@@ -28,7 +28,7 @@ export function AppSidebar() {
   const mainItems = [
     { title: "Dashboard", url: "/", icon: LayoutDashboard },
     { title: "Rendas", url: "/incomes", icon: Wallet },
-    { title: "Despesas Diárias", url: "/expenses", icon: ReceiptText },
+    { title: "Despesas Mensais", url: "/expenses", icon: ReceiptText },
     { title: "Dívidas", url: "/debts", icon: CreditCard },
   ];
 
