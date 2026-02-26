@@ -28,25 +28,25 @@ export function AppSidebar() {
   const mainItems = [
     { title: "Dashboard", url: "/", icon: LayoutDashboard },
     { title: "Rendas", url: "/incomes", icon: Wallet },
-    { title: "Despesas", url: "/expenses", icon: ReceiptText },
+    { title: "Despesas Diárias", url: "/expenses", icon: ReceiptText },
     { title: "Dívidas", url: "/debts", icon: CreditCard },
   ];
 
   return (
     <Sidebar className="border-r border-border/50 bg-sidebar">
       <SidebarHeader className="p-4 flex flex-row items-center gap-2 mt-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary shadow-inner">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-primary shadow-inner">
           <Sparkles className="h-6 w-6" />
         </div>
         <div className="flex flex-col">
-          <span className="font-display font-bold text-lg leading-tight tracking-tight">WealthSync</span>
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Gestor Financeiro</span>
+          <span className="font-display font-bold text-lg leading-tight tracking-tight md:text-sidebar-foreground text-white">WealthSync</span>
+          <span className="text-[10px] md:text-muted-foreground text-white/60 uppercase tracking-wider font-semibold">Gestor Financeiro</span>
         </div>
       </SidebarHeader>
 
       <SidebarContent className="px-2 pt-4">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Menu</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-xs font-semibold md:text-muted-foreground text-white/50 uppercase tracking-wider mb-2">Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map((item) => {
@@ -58,12 +58,12 @@ export function AppSidebar() {
                       isActive={isActive}
                       className={`
                         h-11 px-3 mb-1 rounded-xl transition-all duration-200 hover-elevate active-elevate-2
-                        ${isActive ? 'bg-primary/10 text-primary font-medium' : 'text-sidebar-foreground hover:bg-sidebar-accent'}
+                        ${isActive ? 'bg-primary/20 text-primary font-medium' : 'text-sidebar-foreground md:text-sidebar-foreground text-white hover:bg-sidebar-accent'}
                       `}
                     >
                       <Link href={item.url}>
-                        <item.icon className={`h-5 w-5 mr-3 ${isActive ? 'text-primary' : 'text-sidebar-foreground/70'}`} />
-                        <span>{item.title}</span>
+                        <item.icon className={`h-5 w-5 mr-3 ${isActive ? 'text-primary' : 'text-white/70 md:text-sidebar-foreground/70'}`} />
+                        <span className="md:text-sidebar-foreground text-white">{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -86,8 +86,8 @@ export function AppSidebar() {
                 )}
               </div>
               <div className="flex flex-col overflow-hidden">
-                <span className="text-sm font-medium truncate">{user.firstName || 'Usuário'}</span>
-                <span className="text-xs text-muted-foreground truncate">{user.email}</span>
+                <span className="text-sm font-medium truncate md:text-sidebar-foreground text-white">{user.firstName || 'Usuário'}</span>
+                <span className="text-xs md:text-muted-foreground text-white/60 truncate">{user.email}</span>
               </div>
             </div>
           )}

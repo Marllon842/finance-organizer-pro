@@ -26,6 +26,7 @@ import { useExpenses, useCreateExpense, useUpdateExpense, useDeleteExpense, form
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
+// Form schema expects dollars, converts on submit
 const formSchema = z.object({
   description: z.string().min(2, "A descrição é obrigatória"),
   amount: z.coerce.number().min(0.01, "O valor deve ser maior que zero"),
@@ -45,14 +46,19 @@ export default function Expenses() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { description: "", amount: 0, date: format(new Date(), 'yyyy-MM-dd') },
+    defaultValues: { 
+      description: "", 
+      amount: 0, 
+      date: format(new Date(), 'yyyy-MM-dd') 
+    },
   });
 
   const onSubmit = (data: FormValues) => {
+    console.log("Submitting expense:", data);
     const payload = {
       description: data.description,
       amount: toCents(data.amount),
-      date: new Date(data.date).toISOString(),
+      date: new Date(data.date + 'T12:00:00Z').toISOString(),
     };
 
     if (editingExpense) {
@@ -69,7 +75,11 @@ export default function Expenses() {
       createExpense.mutate(payload, {
         onSuccess: () => {
           setIsCreateOpen(false);
-          form.reset({ description: "", amount: 0, date: format(new Date(), 'yyyy-MM-dd') });
+          form.reset({ 
+            description: "", 
+            amount: 0, 
+            date: format(new Date(), 'yyyy-MM-dd') 
+          });
         },
       });
     }
