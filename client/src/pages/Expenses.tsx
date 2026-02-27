@@ -210,6 +210,9 @@ export default function Expenses() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-lg">{expense.description}</h3>
+                    <p className="text-xs text-muted-foreground">
+                      Recorrente mensal
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
